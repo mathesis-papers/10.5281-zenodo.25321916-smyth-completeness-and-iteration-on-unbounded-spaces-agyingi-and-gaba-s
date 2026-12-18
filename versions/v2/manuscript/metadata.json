@@ -1,0 +1,15 @@
+{
+  "id": "agyingi-gaba-2026-problem-8-3",
+  "revision": 2,
+  "problem_ids": ["agyingi-gaba-2026-problem-8-3"],
+  "topic": "An unbounded-space analogue of Agyingi and Gaba's Smyth completeness and fixed-point theorem",
+  "title": "Smyth completeness and iteration on unbounded spaces: Agyingi and Gaba's problem",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We answer Problem 8.3 of Agyingi and Gaba (arXiv:2611.32417v2, §8, p. 18) by reducing the bounded convergence conditions in their Theorem 6.5 to bounded order intervals in a possibly unbounded q-hyperconvex T₀-quasi-metric space. The three continuity clauses apply to all existing suprema and Yoneda limits. Under these conditions, a left K-Cauchy net converges in the symmetrized metric exactly when its distances to some point are eventually bounded in one direction. For a nonexpansive map, taking the limit of each bounded orbit from a postfixed point defines a nonexpansive retraction onto the fixed points.",
+  "summary": "Theorem 1 and the Lean declaration problem8_3 establish the six conditions, both Yoneda tests and the bounded-orbit conclusion. The note gives written proofs of convergence criteria for left K-Cauchy nets, the fixed-point retraction and divergence alternative, and the L∞[0,1] example for Agyingi and Gaba's Problem 8.7.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Topology/QuasiMetric/AgyingiGaba83.lean#L619"
+}

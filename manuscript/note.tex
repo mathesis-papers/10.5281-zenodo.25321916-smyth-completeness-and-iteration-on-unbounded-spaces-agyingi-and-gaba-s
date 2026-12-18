@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Smyth completeness and iteration on unbounded spaces: Agyingi and Gaba's problem},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Quasi-metric spaces; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Smyth completeness and iteration on unbounded spaces\\\large Agyingi and Gaba's problem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem~8.3 of Agyingi and Gaba (arXiv:2611.32417v2, \S8,
+p.~18) by reducing the bounded convergence conditions in their
+Theorem~6.5 to bounded order intervals in a possibly unbounded
+$q$-hyperconvex $T_0$-quasi-metric space. The three continuity clauses
+apply to all existing suprema and Yoneda limits. Under these conditions,
+a left $K$-Cauchy net converges in the symmetrized metric exactly when
+its distances to some point are eventually bounded in one direction.
+For a nonexpansive map, taking the limit of each bounded orbit from a
+postfixed point defines a nonexpansive retraction onto the fixed points.
+\end{abstract}
+
+\section{Setting}
+The bounded-space theorem of Agyingi and Gaba \cite[Theorem~6.5]{ag}
+equates three convergence properties with three continuity properties
+of nonexpansive self-maps. Their Problem~8.3 asks which form the theorem
+takes when the ambient space is not bounded and the three convergence
+properties are restricted to bounded ranges. A directed set with a
+supremum has a bounded cofinal tail; a left $K$-Cauchy net with a Yoneda
+limit also has a bounded tail, even without monotonicity.
+
+Let $d:X\times X\to[0,\infty)$ be a quasi-metric: it vanishes on the
+diagonal, satisfies the triangle inequality, and $d(x,y)=d(y,x)=0$
+implies $x=y$ (the $T_0$ condition). Write $x\le y$ for $d(x,y)=0$ and
+$d^s(x,y)=\max\{d(x,y),d(y,x)\}$. A subset is bounded if all its ordered
+pairwise distances have a common finite bound. The space is
+$q$-hyperconvex if for every family $(c_i,r_i,s_i)$ of centers and
+nonnegative radii, the inequalities $d(c_i,c_j)\le r_i+s_j$ imply that
+some $z\in X$ satisfies $d(c_i,z)\le r_i$ and $d(z,c_i)\le s_i$ for all
+$i$. A map $T:X\to X$ is nonexpansive if $d(Tx,Ty)\le d(x,y)$ for all
+$x,y$; it is then monotone and nonexpansive for $d^s$ as well.
+
+All nets have nonempty directed preorder index sets. A net $(x_i)$ is
+left $K$-Cauchy if for each $\varepsilon>0$ there is $i_0$ such that
+$d(x_i,x_j)<\varepsilon$ whenever $i_0\le i\le j$.
+For the standard equivalence of the sequence and net definitions of
+Smyth completeness without a bounded-range restriction, see
+\cite[Proposition~6]{cobzas}. The Yoneda limit of a net, if
+it exists, is a point $z$ such that
+\[
+ d(z,w)=\inf_{i}\sup_{j\ge i}d(x_j,w)\qquad(w\in X).
+\]
+The tail suprema here may initially be infinite. A directed subset
+is viewed as a net indexed by itself, and suprema refer to the order
+$\le$ on $X$ unless otherwise stated.
+
+\section{The unbounded-space theorem}
+\begin{samepage}
+\begin{theorem}\label{thm:main}
+In a $q$-hyperconvex $T_0$-quasi-metric space $X$, the following are equivalent:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Every bounded increasing sequence converges in $d^s$ to its supremum.
+\item Every bounded left $K$-Cauchy net converges in $d^s$.
+\item Every bounded directed subset converges in $d^s$ to its supremum.
+\item Every nonexpansive self-map preserves the supremum of each directed subset whose supremum exists.
+\item Every nonexpansive self-map preserves the supremum of each increasing sequence whose supremum exists.
+\item Every nonexpansive self-map preserves Yoneda limits of left $K$-Cauchy nets.
+\end{enumerate}
+In (vi) it is equivalent to test only nets with bounded range. Under these
+conditions, if $T$ is nonexpansive, $a\le Ta$, and the orbit $(T^na)_{n\ge0}$
+is bounded, it converges in $d^s$ to its supremum, which is the least fixed
+point of $T$ above $a$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+\emph{Bounded intervals.}
+By \cite[Theorem~3.1]{ag}, every nonempty bounded set has an infimum and
+supremum. In particular it lies in an order interval $[a,b]$ with $a\le b$.
+The interval has diameter at most $D=d(b,a)$, since for $u,v\in[a,b]$,
+$d(u,v)\le d(u,b)+D+d(a,v)=D$. It is the intersection of the double
+balls with data $(a,0,D)$ and $(b,D,0)$: the zero constraints give exactly
+$a\le z\le b$, and the other constraints follow from the triangle
+inequality. The two balls satisfy the pairwise inequalities, so their
+intersection is $q$-hyperconvex by \cite[Proposition~2.2(c)]{ag}.
+By injectivity \cite[Theorem~2.3]{ag}, the identity on $[a,b]$ extends
+to a nonexpansive retraction $X\to[a,b]$. For a nonempty subset of
+$[a,b]$, the ambient supremum lies in $[a,b]$ (it is above every
+member and below $b$) and is thus also its interval supremum.
+
+\emph{From sequences to nets and back from preservation.}
+If (i) holds on $X$, it holds on every such interval by supremum
+agreement. Apply the bounded theorem \cite[Theorem~6.5, (i)$\Rightarrow$(ii)]{ag}
+in an interval containing the range of a given bounded left $K$-Cauchy
+net. This gives (ii). Conversely, assume (v) on $X$. For any
+nonexpansive self-map of an interval, compose it with the retraction
+and the inclusion to obtain a nonexpansive self-map of $X$. This
+extension preserves increasing suprema by (v); supremum agreement
+then gives (v) on the interval. The bounded theorem's (v)$\Rightarrow$(i)
+gives convergence there. Applying it to an interval containing any
+bounded increasing sequence proves (i) on $X$.
+
+\emph{Directed sets.}
+The order cones $\{x:c\le x\}$ and $\{x:x\le c\}$ are $d^s$-closed,
+since both directed distances from or to $c$ are $1$-Lipschitz for
+$d^s$ by the triangle inequality. Thus a monotone net with a $d^s$-limit
+has that limit as its supremum: it lies above each fixed net value
+by eventual membership in its upper cone, and below every upper bound
+by membership in its lower cone. Every monotone net is left $K$-Cauchy,
+so (ii) implies (iii).
+
+Assume (iii), and let $E$ be directed with supremum $s$. Choose $a\in E$.
+The set $E\cap[a,s]$ is directed, cofinal in $E$ and bounded by the
+interval diameter estimate. Its supremum is $s$, since it has exactly
+the upper bounds of $E$. By (iii) it converges to $s$ in $d^s$.
+Its image net under a nonexpansive $T$ is monotone and converges to $Ts$;
+hence $Ts$ is the supremum of the image tail. That tail is cofinal in
+$T(E)$ by monotonicity, which gives (iv). The range of an increasing
+sequence is directed, so (iv) implies (v).
+
+\emph{Yoneda limits.}
+Convergence in $d^s$ implies the Yoneda identity by the triangle
+inequality. Yoneda limits are unique: if $z$ and $z'$ satisfy the identity,
+their distance functions to each $w$ coincide; taking $w=z,z'$ gives
+zero distance in both directions. Suppose (ii) holds and a left
+$K$-Cauchy net $x$ has Yoneda limit $z$. At $w=z$ the identity gives a
+tail with $d(x_i,z)<1$. Choose a common upper bound $c$ of its cutoff
+and a left $K$-Cauchy cutoff for $1$. For $i,j\ge c$,
+\[
+ d(x_i,x_j)\le d(x_i,z)+d(z,x_c)+d(x_c,x_j)<d(z,x_c)+2.
+\]
+The tail, still left $K$-Cauchy, converges in $d^s$ by (ii); so does the
+original net, and its limit must be $z$. Nonexpansiveness then implies
+$Tx_i\to Tz$ in $d^s$, proving (vi).
+
+Finally, assume the bounded-range test in (vi). If an increasing
+sequence $(x_n)$ has supremum $s$, its range is bounded in $[x_0,s]$.
+The supremum identity \cite[Theorem~3.1(b), Eq.~(3)]{ag} gives
+$d(s,w)=\sup_n d(x_n,w)$. For each $w$ these distances are
+nondecreasing in $n$, so the supremum over any tail equals the full
+supremum. This is the Yoneda identity for $(x_n)$. The same argument
+applies to $(Tx_n)$: it is increasing, its range is bounded by
+nonexpansiveness, and its supremum exists by Theorem~3.1(b). The
+bounded-range test makes $Ts$ its Yoneda limit; uniqueness gives
+$Ts=\sup_n Tx_n$, which is (v). Since (vi) implies its bounded-range test,
+this closes all the implications.
+
+\emph{Iteration.}
+The condition $a\le Ta$ and monotonicity make the orbit increasing.
+By (i) it converges in $d^s$ to its supremum $s$. By (v), $Ts$ is the
+supremum of the orbit with the initial value omitted; this is again
+$s$. If $p$ is any fixed point above $a$, then $T^na\le p$ for every
+$n$ by induction, so $s\le p$.
+\end{proof}
+
+\section{Tail convergence and iteration}
+
+\begin{corollary}\label{cor:tail}
+Assume the equivalent conditions of Theorem~\ref{thm:main}.
+For a left $K$-Cauchy net $(x_i)$, the following are equivalent:
+it converges in $d^s$, it has a Yoneda limit, it has a bounded tail,
+and there are $z\in X$ and a tail on which $d(x_i,z)$ is bounded.
+The symmetric and Yoneda limits agree.
+\end{corollary}
+\begin{proof}
+Symmetric convergence gives the Yoneda identity and a bounded tail.
+The Yoneda identity at $w=z$ gives eventual boundedness of $d(x_i,z)$.
+For the reverse implication, choose a common upper cutoff $c$ for an
+eventual bound $M$ on $d(x_i,z)$ and the left $K$-Cauchy estimate with
+tolerance $1$. For $i,j\ge c$ the triangle inequality gives
+\[
+ d(x_i,x_j)\le M+d(z,x_c)+1.
+\]
+A bounded tail converges by Theorem~\ref{thm:main}(ii), and its limit
+is the limit of the whole net. Uniqueness of the Yoneda limit gives
+agreement.
+\end{proof}
+
+\begin{corollary}\label{cor:iterate}
+Assume the equivalent conditions of Theorem~\ref{thm:main} and let
+$T:X\to X$ be nonexpansive. For $a\le Ta$ the orbit is bounded exactly
+when there is a fixed point above $a$. On the set $P$ of such $a$ with
+bounded orbits, the map $a\mapsto\lim_n T^n a$ is a nonexpansive
+retraction onto the fixed points of $T$. For any other $a\le Ta$,
+$d(T^n a,a)$ increases to infinity.
+\end{corollary}
+\begin{proof}
+If $p\ge a$ is fixed, monotonicity puts the orbit in $[a,p]$, which
+has finite diameter. Bounded orbits converge to the least fixed point
+above $a$ by Theorem~\ref{thm:main}. A fixed point has a constant orbit,
+and $d(T^na,T^nb)\le d(a,b)$ passes to the limit for $a,b\in P$ because
+$d$ is continuous in both arguments for $d^s$. Finally, for $i\le j$,
+monotonicity and the triangle inequality give $d(T^i a,a)\le d(T^j a,a)$.
+For all $i,j$, the inequality $a\le T^ja$ gives
+$d(T^ia,T^ja)\le d(T^ia,a)$. An unbounded orbit therefore forces these
+nondecreasing distances to diverge.
+\end{proof}
+
+\paragraph{An example for Problem~8.7.}
+For the finite-dimensional alternative in Agyingi and Gaba's Problem~8.7
+(p.~18), the bounded real sequence space $\ell^\infty$ already provides
+an infinite-dimensional example. Its $q$-hyperconvexity follows from
+Cobza\c{s}'s asymmetric norm example and extension theorem
+\cite[Corollary~2.9, Proposition~3.1(2), Theorem~3.2]{cobzas-hb}.
+Conradie \cite[PDF p.~62]{conradie} gave an order-unit criterion for
+Isbell-convexity. Its application to $L^\infty[0,1]$ produces an example
+outside the coordinate products. On the real space $L^\infty[0,1]$
+of essentially bounded Lebesgue measurable functions modulo equality
+almost everywhere, put $p(f)=\operatorname*{ess\,sup}\max\{f,0\}$ and
+$d(f,g)=p(f-g)$. The positive part gives subadditivity and positive
+homogeneity, and $p(f)=p(-f)=0$ forces $f=0$.
+
+For a nonempty compatible family of double balls $(c_i,r_i,s_i)$,
+each lower bound $c_i-r_i$ lies below each upper bound $c_j+s_j$ in
+the almost-everywhere order. Fix an index $i_0$ and replace the lower
+bounds by their maxima with $c_{i_0}-r_{i_0}$. They are now uniformly
+bounded above and below. Their essential supremum exists and lies
+between all the original lower and upper bounds. Indeed, among finite
+maxima of the modified lower bounds, choose a sequence with integrals
+approaching the supremum of the integrals. Its successive maxima
+increase to a bounded measurable limit. Taking the maximum with any
+one modified lower bound preserves its integral, by the defining
+supremum of the integrals and bounded convergence. Thus the limit
+dominates every lower bound, and every upper bound dominates the
+limit. This gives the point in the double-ball intersection.
+
+The specialization order is the almost-everywhere order.
+For nonzero $f\ge0$, split $\{f>0\}$ into two sets of positive measure
+using nonatomicity of Lebesgue measure. Restricting $f$ to one set gives a
+function between $0$ and $f$ that is no scalar multiple of $f$.
+In $\ell^\infty(I)$ with the positive-part asymmetric norm, every vector
+between $0$ and a positive single-coordinate vector is a scalar multiple
+of that vector. Linear isometries preserve both the zero relation of $d$
+and the scalar multiples of each vector. The $L^\infty[0,1]$ example
+therefore lies outside this family of coordinate products.
+
+\paragraph{Scope of the formal statement.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Topology/QuasiMetric/AgyingiGaba83.lean\#L619}{\texttt{problem8\_3}}
+proves the six equivalences with (i) (counting the bounded and
+unrestricted versions of (vi) separately), together with the bounded-orbit
+conclusion. Its hypotheses are a finite real-valued directed distance,
+a partial order given by the zero relation, and the double-ball
+intersection axiom. The proof above uses bounded intervals and the
+bounded theorem; the Lean proof derives the equivalences from the
+double-ball axiom using suprema and copowers. Corollaries~\ref{cor:tail}
+and~\ref{cor:iterate} and the $L^\infty[0,1]$ example are given by
+the written proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{ag} C. A. Agyingi and Y. U. Gaba,
+\emph{Smyth completeness and nonexpansive iteration in $q$-hyperconvex
+$T_0$-quasi-metric spaces}, arXiv:2611.32417v2 (2026).
+\href{https://arxiv.org/html/2611.32417v2\#S8.Thmtheorem3}{Problem 8.3}.
+\bibitem{cobzas} \c{S}. Cobza\c{s},
+\emph{Completeness in quasi-pseudometric spaces---a survey},
+Mathematics \textbf{8} (2020), 1279.
+\href{https://doi.org/10.3390/math8081279}{doi:10.3390/math8081279}.
+\bibitem{cobzas-hb} \c{S}. Cobza\c{s},
+\emph{Hahn--Banach type extension results for linear operators on asymmetric
+normed spaces}, \href{https://arxiv.org/abs/2412.10391v1}{arXiv:2412.10391v1}
+(2024), Corollary~2.9, Proposition~3.1(2) and Theorem~3.2.
+\bibitem{conradie} J. Conradie,
+\emph{Asymmetric norms, partially ordered normed spaces and injectivity},
+Positivity IX, 18 July 2017.
+\href{https://www.math.ualberta.ca/~vtroitsky/positivity2017/talks/Conradie.pdf}{Talk slides}, PDF p.~62.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
